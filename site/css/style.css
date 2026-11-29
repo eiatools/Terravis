@@ -256,6 +256,29 @@ footer.site b{color:#fff;font-weight:600}
 footer.site nav{display:grid;gap:6px}
 footer.site nav a{text-decoration:none;color:#C9D6E2}
 footer.site nav a:hover{color:#fff}
+footer.site nav a.pp{color:#fff;font-weight:700}
+form.inq .policy a{color:var(--teal);text-underline-offset:3px}
+
+/* privacy policy */
+.doc-grid{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start}
+.doc-grid>*{min-width:0}
+.doc-toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 100px);border-top:2px solid var(--navy);padding-top:16px;font-size:14px}
+.doc-toc b{color:var(--navy)}
+.doc-toc ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink-3)}
+.doc-toc a{color:var(--ink-2);text-decoration:none}
+.doc-toc a:hover{color:var(--teal)}
+.doc{max-width:46em;color:var(--ink-2)}
+.doc-meta{margin:0 0 8px;font-weight:600;color:var(--navy)}
+.doc h2{font-size:21px;font-weight:700;margin:52px 0 14px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+.doc h2:first-of-type{margin-top:28px}
+.doc h2 .no{font-size:14px;font-weight:700;color:var(--teal);flex:none}
+.doc p{margin:0 0 12px}
+.doc ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+.doc b{color:var(--ink)}
+.doc .tbl{overflow-x:auto;margin:14px 0 16px}
+.doc table.info{font-size:15px;min-width:520px}
+.doc table.info thead th{background:var(--panel);width:auto}
+.doc table.info tbody th{width:170px}
 footer.site .wave{height:46px}
 
 /* ---------- responsive ---------- */
@@ -282,7 +305,8 @@ footer.site .wave{height:46px}
   .st .n{grid-row:span 3;margin:0}
   .about-grid{grid-template-columns:1fr;gap:28px}
   .about-grid .vr{height:1px}
-  .offices,.contact-grid,.ci{grid-template-columns:1fr;gap:32px}
+  .offices,.contact-grid,.ci,.doc-grid{grid-template-columns:1fr;gap:32px}
+  .doc-toc{position:static}
   .values{grid-template-columns:1fr}
   footer.site .wrap{grid-template-columns:1fr;gap:22px}
   footer.site nav{grid-auto-flow:column;justify-content:start;gap:18px}
