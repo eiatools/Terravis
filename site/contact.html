@@ -49,17 +49,26 @@
         <li><div><b>계약·착수</b><span>전담 책임자가 배정되어 착수 회의를 진행합니다.</span></div></li>
       </ol>
     </div>
-    <form class="inq" novalidate>
-      <label><span>성함·회사명 <span class="req">*</span></span><input id="q-name" autocomplete="organization" placeholder="홍길동 / ○○개발"></label>
-      <label><span>연락처 (전화 또는 이메일) <span class="req">*</span></span><input id="q-contact" placeholder="02-000-0000 / name@company.com"></label>
-      <label>평가 구분<select id="q-type"><option>아직 모르겠습니다</option><option>전략환경영향평가</option><option>환경영향평가</option><option>소규모환경영향평가</option><option>사후환경영향조사</option><option>기타 (건강영향평가 등)</option></select></label>
-      <label>사업 면적·규모<input id="q-area" placeholder="예: 35,000 m²"></label>
-      <label class="full">사업 위치<input id="q-loc" placeholder="예: 전북특별자치도 ○○군 ○○면 ○○리 일원"></label>
-      <label class="full">사업 내용 및 문의 사항<textarea id="q-msg" placeholder="사업 종류, 인허가 예정 시기 등을 적어 주세요."></textarea></label>
-      <div class="full policy">수집 항목: 성함(회사명), 연락처, 사업 정보 · 이용 목적: 상담 및 회신 · 보유 기간: 상담 완료 후 1년</div>
-      <label class="full agree"><input type="checkbox" id="q-agree"> <span>개인정보 수집·이용에 동의합니다. <span class="req">*</span></span></label>
+    <form class="inq" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="3014fb4c-6298-4098-895b-41a111132a6c">
+      <input type="hidden" name="subject" value="[테라비스 홈페이지] 상담 신청">
+      <input type="hidden" name="from_name" value="테라비스 홈페이지">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><span>성함·회사명 <span class="req">*</span></span><input id="q-name" name="성함·회사명" autocomplete="organization" placeholder="홍길동 / ○○개발" required></label>
+      <label><span>연락처 (전화 또는 이메일) <span class="req">*</span></span><input id="q-contact" name="연락처" placeholder="02-000-0000 / name@company.com" required></label>
+      <label>평가 구분<select id="q-type" name="평가 구분"><option>아직 모르겠습니다</option><option>전략환경영향평가</option><option>환경영향평가</option><option>소규모환경영향평가</option><option>사후환경영향조사</option><option>기타 (건강영향평가 등)</option></select></label>
+      <label>사업 면적·규모<input id="q-area" name="사업 면적·규모" placeholder="예: 35,000 m²"></label>
+      <label class="full">사업 위치<input id="q-loc" name="사업 위치" placeholder="예: 전북특별자치도 ○○군 ○○면 ○○리 일원"></label>
+      <label class="full">사업 내용 및 문의 사항<textarea id="q-msg" name="문의 내용" placeholder="사업 종류, 인허가 예정 시기 등을 적어 주세요."></textarea></label>
+      <div class="full policy">
+        <b>개인정보 수집·이용 안내</b><br>
+        수집 항목: 성함(회사명), 연락처, 사업 정보 · 이용 목적: 상담 및 회신 · 보유 기간: 상담 완료 후 1년<br>
+        처리 위탁: 상담 신청 내용은 이메일 전달 서비스 Web3Forms(국외 사업자)를 거쳐 테라비스 담당자에게 전달됩니다.<br>
+        동의를 거부할 수 있으며, 거부하시면 온라인 상담 신청은 할 수 없습니다. 이메일(terravis2026@naver.com)로도 문의하실 수 있습니다.
+      </div>
+      <label class="full agree"><input type="checkbox" id="q-agree" required> <span>개인정보 수집·이용 및 처리 위탁에 동의합니다. <span class="req">*</span></span></label>
       <div class="full"><button class="btn solid" type="submit">상담 신청하기</button></div>
-      <p class="out" role="status"></p>
+      <p class="out" role="status" aria-live="polite"></p>
     </form>
   </div>
 </div></section>

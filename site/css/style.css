@@ -236,6 +236,8 @@ form.inq .agree input{width:18px;height:18px;margin-top:3px;flex:none}
 form.inq .policy{font-size:13px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;line-height:1.65}
 form.inq .out{grid-column:1/-1;margin:0;font-weight:500;min-height:1.5em;color:var(--teal)}
 form.inq .out.err{color:#B4442E}
+form.inq .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form.inq button[disabled]{opacity:.6;cursor:wait}
 
 /* cta band */
 .cta-band{background:var(--paper);border:0;padding-block:88px}

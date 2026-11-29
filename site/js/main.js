@@ -25,17 +25,36 @@
     show(tabs[0].dataset.k);fromHash();addEventListener('hashchange',fromHash);
   }
 
-  // 상담 신청 양식 (시안: 실제 전송 없음)
+  // 상담 신청 양식: Web3Forms로 전송해 담당자 이메일로 전달
   const form=document.querySelector('form.inq');
   if(form){
-    form.addEventListener('submit',e=>{
+    const out=form.querySelector('.out'),btn=form.querySelector('button[type="submit"]');
+    const say=(msg,err)=>{out.textContent=msg;out.classList.toggle('err',!!err);};
+    form.addEventListener('submit',async e=>{
       e.preventDefault();
-      const out=form.querySelector('.out'),name=form.querySelector('#q-name').value.trim(),
-            contact=form.querySelector('#q-contact').value.trim(),agree=form.querySelector('#q-agree').checked;
-      out.classList.remove('err');
-      if(!name||!contact){out.classList.add('err');out.textContent='성함(회사명)과 연락처를 입력해 주세요.';return;}
-      if(!agree){out.classList.add('err');out.textContent='개인정보 수집·이용에 동의해 주세요.';return;}
-      out.textContent=`${name} 님, 시안 화면이라 실제로 전송되지는 않습니다. 운영 시 담당자에게 접수됩니다.`;
+      const name=form.querySelector('#q-name').value.trim(),
+            contact=form.querySelector('#q-contact').value.trim(),
+            agree=form.querySelector('#q-agree').checked;
+      if(!name||!contact){say('성함(회사명)과 연락처를 입력해 주세요.',true);return;}
+      if(!agree){say('개인정보 수집·이용 및 처리 위탁에 동의해 주세요.',true);return;}
+      const data=Object.fromEntries(new FormData(form));
+      data.subject=`[테라비스 홈페이지] 상담 신청 – ${name}`;
+      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.email=contact; // 답장 주소
+      btn.disabled=true;const label=btn.textContent;btn.textContent='보내는 중…';say('');
+      try{
+        const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+        const json=await res.json().catch(()=>({}));
+        if(res.ok&&json.success){
+          form.reset();
+          say(`${name} 님, 상담 신청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.`);
+        }else{
+          say('전송하지 못했습니다. 잠시 후 다시 시도하시거나 terravis2026@naver.com으로 보내 주세요.',true);
+        }
+      }catch(err){
+        say('네트워크 문제로 전송하지 못했습니다. 잠시 후 다시 시도하시거나 terravis2026@naver.com으로 보내 주세요.',true);
+      }finally{
+        btn.disabled=false;btn.textContent=label;
+      }
     });
   }
 })();
