@@ -179,6 +179,7 @@ table.info td.tbd{color:var(--ink-3)}
 .history li{position:relative}
 .history li::before{content:"";position:absolute;left:-36px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
 .history time{display:block;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.history time.tbd{color:var(--ink-3)}
 .history span{color:var(--ink-2)}
 
 /* 조직도: 대표이사 → 가로선 → 부서별 세로선. 선은 모두 2px, 길이 28px로 맞물리게 그린다. */
