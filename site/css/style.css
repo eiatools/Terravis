@@ -209,6 +209,18 @@ table.info td.tbd{color:var(--ink-3)}
 .duty td:last-child .dot{background:var(--teal)}
 .duty p{margin:14px 0 0;font-size:14.5px;color:var(--ink-2)}
 
+/* 참여인력 */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.people article{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.people h3{font-size:19px;font-weight:700;color:var(--navy)}
+.people h3 span{display:block;font-size:14.5px;font-weight:500;color:var(--teal);margin-top:2px}
+.people p{margin:0;color:var(--ink-2);font-size:15.5px}
+.people .num{color:var(--navy);font-weight:600}
+.people .num b{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-right:4px}
+.people dl{margin:6px 0 0;border-top:1px solid var(--line)}
+.people dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.people dd{margin:0;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+
 .ci{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
 .ci .logo-box{background:linear-gradient(135deg,#F7F9FC,#EAF0F4);border-radius:6px;padding:48px;display:grid;place-items:center}
 .ci .logo-box img{width:min(80%,300px)}
