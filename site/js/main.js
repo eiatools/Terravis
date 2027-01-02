@@ -7,6 +7,26 @@
     nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
   }
 
+  // 지형 단면도: 분야를 누르면 그 분야 항목만 표시 (홈)
+  const stage=document.querySelector('.stage'),fields=[...document.querySelectorAll('button[data-field]')];
+  if(stage&&fields.length){
+    const pick=k=>{
+      if(k)stage.dataset.active=k;else delete stage.dataset.active;
+      stage.querySelectorAll('.pt').forEach(p=>p.classList.toggle('on',p.dataset.f===k));
+      fields.forEach(b=>b.setAttribute('aria-pressed',b.dataset.field===k));
+    };
+    // 좁은 화면에서는 이름표가 겹치므로 항상 한 분야를 골라 둔다
+    const narrow=matchMedia('(max-width:960px)');
+    const reset=()=>pick(narrow.matches?'life':null);
+    fields.forEach(b=>b.addEventListener('click',()=>{
+      const on=b.getAttribute('aria-pressed')==='true';
+      if(on){if(!narrow.matches)pick(null);}else pick(b.dataset.field);
+      // 단면도가 화면 밖으로 지나갔으면 다시 보이게 한다
+      if(stage.getBoundingClientRect().bottom<innerHeight*.35)stage.scrollIntoView({block:'end'});
+    }));
+    narrow.addEventListener('change',reset);reset();
+  }
+
   // 평가 유형 탭 (평가항목·절차 페이지)
   const tabs=[...document.querySelectorAll('.tab[role="tab"]')];
   if(tabs.length){
